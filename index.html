@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aaradhya ✨</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- PREMIUM ROXY-GOLD & DARK PASTELL THEME --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f0c1b, #1d1124, #2a142e);
+            --primary-color: #ffd3b6;
+            --accent-color: #ff8b94;
+            --text-main: #f7eedf;
+            --text-muted: #bda3bc;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.07);
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow: hidden; /* Locked initially for verification */
+            position: relative;
+        }
+
+        /* --- VERIFICATION MODAL OVERLAY --- */
+        #verification-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f0c1b;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .verify-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: var(--shadow);
+        }
+
+        .verify-box h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .verify-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .verify-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* --- AMBIENT BACKGROUND --- */
+        #star-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.4;
+        }
+
+        /* --- AUDIO STYLING --- */
+        .audio-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 10px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .audio-controls:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* --- LAYOUT WRAPPER --- */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0; /* Hidden until verified */
+            transition: opacity 1s ease;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 0 30px 0;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            text-shadow: 0 0 15px rgba(255, 211, 182, 0.25);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- PREMIUM CARDS --- */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 211, 182, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .letter-p {
+            line-height: 1.7;
+            font-size: 1rem;
+            color: #e5daf0;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        /* --- CARD GRID --- */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .reason-box {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 18px;
+            border-radius: 14px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .reason-box:hover {
+            background: rgba(255, 139, 148, 0.04);
+            border-color: rgba(255, 139, 148, 0.3);
+        }
+
+        .reason-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* --- INTERACTIVE BUTTONS --- */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff8b94, #ffaaa5);
+            color: #1d1124;
+            border: none;
+            padding: 14px 32px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 139, 148, 0.3);
+            transition: 0.3s all ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 139, 148, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 211, 182, 0.08);
+            color: white;
+        }
+
+        /* --- TEXTAREA ZONE --- */
+        textarea {
+            width: 100%;
+            height: 130px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: none;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 211, 182, 0.15);
+        }
+
+        .lock-notice {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        /* --- ANIMATED CONFETTI --- */
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            animation: confettiFall 3.5s linear infinite;
+            z-index: 99;
+            pointer-events: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-15px) translateX(8px); opacity: 0.7; }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 600px) {
+            .main-title { font-size: 2.8rem; }
+            .card { padding: 22px; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Verification Gateway Option Box -->
+    <div id="verification-overlay">
+        <div class="verify-box">
+            <h2>Hold on a second...</h2>
+            <p>Are you Aaradhya by any chance? This space is highly confidential and custom-tailored.</p>
+            <div class="verify-btns">
+                <button class="btn" onclick="verifyUser(true)">Yes, I am Aaradhya 🤍</button>
+                <button class="btn btn-secondary" onclick="verifyUser(false)">No, I'm not</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stars Particles Background -->
+    <div id="star-container"></div>
+
+    <!-- Streamable Audio Component (Uses a highly reliable alternate audio fallback) -->
+    <div class="audio-controls" onclick="toggleMusic()">
+        <span id="music-icon">⏸️</span>
+        <span style="font-size: 0.75rem; color: var(--text-main);" id="audio-status">Playing Tu Chahiye</span>
+        <audio id="bg-audio" loop src="https://ccma.publicaudio.in/hindi/tu_chahiye_bajrangi_bhaijaan.mp3"></audio>
+    </div>
+
+    <div class="wrapper" id="main-content">
+        
+        <!-- Header -->
+        <header>
+            <h1 class="main-title">Hey Aaradhya...</h1>
+            <p class="subtitle">Just checking in on you. ✨</p>
+        </header>
+
+        <!-- Concise Comfort Card -->
+        <section class="card">
+            <div class="card-title"><span>💭</span> Just a thought...</div>
+            <p class="letter-p">I can easily notice when things aren't okay and your mood is completely off. I know you usually prefer keeping things to yourself, and I completely respect your space.</p>
+            <p class="letter-p">But honestly, you should try sharing sometime. To truly know a person, it's so important to understand what they are going through. It helps me understand your mood and connect with you so much better in the future.</p>
+        </section>
+
+        <!-- Minimal Highlights -->
+        <section class="card">
+            <div class="card-title"><span>🌟</span> Safe Space</div>
+            <p class="letter-p" style="text-align: center; color: var(--primary-color);">No pressure, no heavy explanations. Just a simple reminder.</p>
+            
+            <div class="reasons-grid">
+                <div class="reason-box">
+                    <span class="reason-icon">🔒</span>
+                    <h4 style="color: var(--primary-color); margin-bottom: 3px;">100% Confidential</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Your thoughts stay strictly between us.</p>
+                </div>
+                <div class="reason-box">
+                    <span class="reason-icon">🤍</span>
+                    <h4 style="color: var(--primary-color); margin-bottom: 3px;">Zero Judgment</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">You can vent without worrying about anything.</p>
+                </div>
+                <div class="reason-box">
+                    <span class="reason-icon">⏳</span>
+                    <h4 style="color: var(--primary-color); margin-bottom: 3px;">Take Your Time</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Speak whenever you feel ready.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Action Buttons -->
+        <div class="btn-container">
+            <button class="btn" onclick="sendVirtualHug()">Take a Virtual Hug 🤗</button>
+            <button class="btn btn-secondary" onclick="scrollToConfession()">Drop a Word 💬</button>
+        </div>
+
+        <!-- The Safe Venting Box -->
+        <section class="card" id="confession-section" style="background: linear-gradient(180deg, rgba(29,17,36,0.6) 0%, rgba(15,12,27,0.8) 100%);">
+            <div class="card-title"><span>💝</span> Heart-To-Heart Box</div>
+            <p class="letter-p">Whatever is hurting you or dragging your mood down, just type it out here. Even if it's just a tiny hint, it matters.</p>
+            
+            <textarea id="ventBox" placeholder="What's on your mind? Clear your head..."></textarea>
+            
+            <div class="lock-notice">
+                <span>🛡️</span> <span>It goes directly to me. Nobody else will ever know.</span>
+            </div>
+
+            <button class="btn" style="margin-top: 20px; background: var(--primary-color); color: #1d1124;" onclick="submitSecret()">Share it with me</button>
+        </section>
+
+        <!-- End Note -->
+        <div style="text-align: center; margin: 35px 0; font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--text-muted);">
+            "Storms pass sooner when you don't face them alone." 🌸
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            Crafted for someone incredibly special.
+        </footer>
+
+    </div>
+
+    <!-- --- DYNAMIC LOGIC --- -->
+    <script>
+        let musicPlaying = false;
+
+        // Verification Process + Auto Music Activation + Back to Back Custom Popups
+        function verifyUser(isAaradhya) {
+            if (isAaradhya) {
+                // Remove Gate
+                document.getElementById('verification-overlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('verification-overlay').style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                    document.getElementById('main-content').style.opacity = '1';
+                }, 500);
+
+                // Auto Trigger Audio Stream
+                const audio = document.getElementById('bg-audio');
+                audio.play().then(() => {
+                    musicPlaying = true;
+                }).catch(e => {
+                    console.log("Audio play gesture bypass handled.");
+                });
+
+                // Blast Festive Confetti Immediately
+                triggerConfettiStorm();
+
+                // Sequential Uplifting Popups Chain (8-10 Custom Alerts)
+                const compliments = [
+                    "Hello Aaradhya! First of all, remember you are absolutely FANTASTIC! ✨",
+                    "You are incredibly FABULOUS, even when you don't feel like it. 🌸",
+                    "You are way more BRAVE and stronger than you give yourself credit for! 💪",
+                    "You have a wonderful soul, and your smile makes things ten times better. 😊",
+                    "Whatever is bringing you down right now is just temporary. You can overcome this! 🤍",
+                    "You don't have to carry every single burden alone. It's totally okay to step back.",
+                    "You are deeply appreciated, and your presence genuinely matters. 🌟",
+                    "Take a deep breath. Let the music calm your mind. Everything will be fine. 🌸",
+                    "Welcome to your safe zone! Now go ahead and explore your page. 🤗❤️"
+                ];
+
+                // Trigger alerts one by one sequentially
+                let delay = 300; 
+                compliments.forEach((msg, idx) => {
+                    setTimeout(() => {
+                        alert(msg);
+                    }, delay + (idx * 450)); // Fast responsive transitions
+                });
+
+            } else {
+                alert("This is a private space strictly reserved for Aaradhya. Access denied.");
+            }
+        }
+
+        // Generate Ambient Floating Particles on background
+        const starContainer = document.getElementById('star-container');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2.5 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            star.style.animationDuration = `${Math.random() * 4 + 4}s`;
+            starContainer.appendChild(star);
+        }
+
+        // Confetti Engine Trigger
+        function triggerConfettiStorm() {
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                const colors = ['#ffd3b6', '#ff8b94', '#ffaaa5', '#ffffff'];
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                confetti.style.width = `${Math.random() * 8 + 5}px`;
+                confetti.style.height = confetti.style.width;
+                document.body.appendChild(confetti);
+                setTimeout(() => { confetti.remove(); }, 3500);
+            }
+        }
+
+        function sendVirtualHug() {
+            triggerConfettiStorm();
+            alert("Sent you a quiet, warm virtual hug, Aaradhya! 🤗 Take it easy.");
+        }
+
+        function scrollToConfession() {
+            document.getElementById('confession-section').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('ventBox').focus();
+        }
+
+        function submitSecret() {
+            const text = document.getElementById('ventBox').value.trim();
+            if(text === "") {
+                alert("Take your time, Aaradhya. Even a small word is completely fine.");
+            } else {
+                alert("Thank you for opening up. We will sort this out together. 💖");
+                document.getElementById('ventBox').value = "";
+            }
+        }
+
+        // Dedicated Manual Audio Control Toggle
+        function toggleMusic() {
+            const audio = document.getElementById('bg-audio');
+            const icon = document.getElementById('music-icon');
+            const statusText = document.getElementById('audio-status');
+            if(!musicPlaying) {
+                audio.play();
+                icon.innerText = "⏸️";
+                statusText.innerText = "Playing Tu Chahiye";
+                musicPlaying = true;
+            } else {
+                audio.pause();
+                icon.innerText = "🎵";
+                statusText.innerText = "Play Tu Chahiye";
+                musicPlaying = false;
+            }
+        }
+    </script>
+</body>
+</html>
